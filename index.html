@@ -44,66 +44,32 @@
         <section id="skills" class="section-class">
             <h2 class="section-title-class">Expertise Technique</h2>
             <div class="skills-list-class">
-                <details class="skill-item-class">
-                    <summary>
-                        <span>Développement web</span>
-                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
-                    </summary>
-                    <div class="skill-details">
-                        HTML · CSS · JavaScript · PHP · Python · Git / GitHub
-                    </div>
-                </details>
-
-                <details class="skill-item-class">
-                    <summary>
-                        <span>Réseaux et maintenance</span>
-                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
-                    </summary>
-                    <div class="skill-details">
-                        Configuration d'équipements (routeurs, switchs) · Câblage · Diagnostic de panne · Intervention matérielle et logicielle
-                    </div>
-                </details>
-
-                <details class="skill-item-class">
-                    <summary>
-                        <span>Systèmes et réseaux</span>
-                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
-                    </summary>
-                    <div class="skill-details">
-                        Windows · Linux · macOS · Windows Server · Virtualisation · Adressage réseau
-                    </div>
-                </details>
-
-                <details class="skill-item-class">
-                    <summary>
-                        <span>Sécurité et sureté</span>
-                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
-                    </summary>
-                    <div class="skill-details">
-                        Contrôle d'accès · Vidéosurveillance · Alarme · Sécurité incendie · Initiation à la cybersécurité
-                    </div>
-                </details>
-
-                <details class="skill-item-class">
-                    <summary>
-                        <span>Base de données</span>
-                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
-                    </summary>
-                    <div class="skill-details">
-                        SQL · NoSQL · Git · GitHub
-                    </div>
-                </details>
-
-                <details class="skill-item-class">
-                    <summary>
-                        <span>Outils et IA</span>
-                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
-                    </summary>
-                    <div class="skill-details">
-                        Microsoft Excel · Word · PowerPoint · VBA · IA · Prompt Engineering
-                    </div>
-                </details>
+                <button class="skill-item-class active" type="button" data-category="web">
+                    <span>Développement web</span>
+                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                </button>
+                <button class="skill-item-class" type="button" data-category="maintenance">
+                    <span>Réseaux et maintenance</span>
+                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                </button>
+                <button class="skill-item-class" type="button" data-category="systems">
+                    <span>Systèmes et réseaux</span>
+                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                </button>
+                <button class="skill-item-class" type="button" data-category="security">
+                    <span>Sécurité et sureté</span>
+                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                </button>
+                <button class="skill-item-class" type="button" data-category="database">
+                    <span>Base de données</span>
+                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                </button>
+                <button class="skill-item-class" type="button" data-category="tools">
+                    <span>Outils et IA</span>
+                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                </button>
             </div>
+            <div class="skill-display" id="skill-display" aria-live="polite"></div>
         </section>
 
         <section id="projects" class="section-class">
@@ -297,18 +263,37 @@
             return false;
         }
 
-        // Accordéon : une seule compétence ouverte à la fois
-        document.querySelectorAll('.skill-item-class').forEach(item => {
-            item.addEventListener('toggle', () => {
-                if (item.open) {
-                    document.querySelectorAll('.skill-item-class').forEach(otherItem => {
-                        if (otherItem !== item) {
-                            otherItem.open = false;
-                        }
-                    });
-                }
+        const skillCategories = {
+            web: ['HTML', 'CSS', 'JavaScript', 'PHP', 'Python', 'Git / GitHub'],
+            maintenance: ['Configuration routeurs', 'Configuration switchs', 'Câblage VDI', 'Diagnostic matériel', 'Diagnostic logiciel', 'Intervention panne'],
+            systems: ['Windows', 'Linux', 'macOS', 'Windows Server', 'Virtualisation', 'Adressage réseau'],
+            security: ['Contrôle d’accès', 'Vidéosurveillance', 'Alarme', 'Sécurité incendie', 'Cybersécurité', 'Sureté'],
+            database: ['SQL', 'NoSQL', 'Git', 'GitHub'],
+            tools: ['Microsoft Excel', 'Microsoft Word', 'Microsoft PowerPoint', 'VBA', 'Intelligence artificielle', 'Prompt Engineering']
+        };
+
+        const skillButtons = document.querySelectorAll('.skill-item-class');
+        const skillDisplay = document.getElementById('skill-display');
+
+        function showSkills(category) {
+            skillDisplay.innerHTML = skillCategories[category]
+                .map(skill => `<div class="skill-detail-block"><i class="fas fa-check" aria-hidden="true"></i><span>${skill}</span></div>`)
+                .join('');
+
+            skillDisplay.classList.remove('skill-display-animate');
+            void skillDisplay.offsetWidth;
+            skillDisplay.classList.add('skill-display-animate');
+        }
+
+        skillButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                skillButtons.forEach(item => item.classList.remove('active'));
+                button.classList.add('active');
+                showSkills(button.dataset.category);
             });
         });
+
+        showSkills('web');
 
         // Smooth scroll behavior amélioré
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
