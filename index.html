@@ -44,7 +44,7 @@
         <section id="skills" class="section-class">
             <h2 class="section-title-class">Expertise Technique</h2>
             <div class="skills-list-class">
-                <button class="skill-item-class active" type="button" data-category="web">
+                <button class="skill-item-class" type="button" data-category="web">
                     <span>Développement web</span>
                     <i class="fas fa-chevron-right" aria-hidden="true"></i>
                 </button>
@@ -292,8 +292,6 @@
                 showSkills(button.dataset.category);
             });
         });
-
-        showSkills('web');
 
         // Smooth scroll behavior amélioré
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
