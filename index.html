@@ -44,12 +44,65 @@
         <section id="skills" class="section-class">
             <h2 class="section-title-class">Expertise Technique</h2>
             <div class="skills-list-class">
-                <div class="skill-item-class">Programmation et développement (HTML, Git / GitHub, CSS, JavaScript, PHP, Python)</div>
-                <div class="skill-item-class">Réseaux : Configurations d'équipement (routeur, switchs) </div>
-                <div class="skill-item-class">Maintenance : Diagnostic de panne et intervention (matériels et logiciel)</div>
-                <div class="skill-item-class">Système d'exploitation (Windows, Linux, MacOs)</div>
-                <div class="skill-item-class">Sécurité/Sureté (initiation aux différents systèmes de sureté et sécurité)</div>
-                <div class="skill-item-class">Bases de données (SQL / NoSQL)</div>
+                <details class="skill-item-class">
+                    <summary>
+                        <span>Développement web</span>
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                    </summary>
+                    <div class="skill-details">
+                        HTML · CSS · JavaScript · PHP · Python · Git / GitHub
+                    </div>
+                </details>
+
+                <details class="skill-item-class">
+                    <summary>
+                        <span>Réseaux et maintenance</span>
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                    </summary>
+                    <div class="skill-details">
+                        Configuration d'équipements (routeurs, switchs) · Câblage · Diagnostic de panne · Intervention matérielle et logicielle
+                    </div>
+                </details>
+
+                <details class="skill-item-class">
+                    <summary>
+                        <span>Systèmes et réseaux</span>
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                    </summary>
+                    <div class="skill-details">
+                        Windows · Linux · macOS · Windows Server · Virtualisation · Adressage réseau
+                    </div>
+                </details>
+
+                <details class="skill-item-class">
+                    <summary>
+                        <span>Sécurité et sureté</span>
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                    </summary>
+                    <div class="skill-details">
+                        Contrôle d'accès · Vidéosurveillance · Alarme · Sécurité incendie · Initiation à la cybersécurité
+                    </div>
+                </details>
+
+                <details class="skill-item-class">
+                    <summary>
+                        <span>Base de données</span>
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                    </summary>
+                    <div class="skill-details">
+                        SQL · NoSQL · Git · GitHub
+                    </div>
+                </details>
+
+                <details class="skill-item-class">
+                    <summary>
+                        <span>Outils et IA</span>
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                    </summary>
+                    <div class="skill-details">
+                        Microsoft Excel · Word · PowerPoint · VBA · IA · Prompt Engineering
+                    </div>
+                </details>
             </div>
         </section>
 
@@ -243,6 +296,19 @@
             window.location.href = 'mailto:lucas.thevenet19@gmail.com?subject=' + subject + '&body=' + body;
             return false;
         }
+
+        // Accordéon : une seule compétence ouverte à la fois
+        document.querySelectorAll('.skill-item-class').forEach(item => {
+            item.addEventListener('toggle', () => {
+                if (item.open) {
+                    document.querySelectorAll('.skill-item-class').forEach(otherItem => {
+                        if (otherItem !== item) {
+                            otherItem.open = false;
+                        }
+                    });
+                }
+            });
+        });
 
         // Smooth scroll behavior amélioré
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
