@@ -494,6 +494,13 @@ body {
     content: none;
 }
 
+.project-gallery-button {
+    appearance: none;
+    border: 1px solid rgba(0, 123, 255, 0.18);
+    font-family: var(--font-sans);
+    cursor: pointer;
+}
+
 /* --- 7. Contact/Formulaire --- */
 .contact-form-class {
     display: flex;
